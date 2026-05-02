@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Microphone Permission</title>
+  <style>
+    body {
+      margin: 0;
+      width: 340px;
+      min-height: 180px;
+      background: #111827;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .icon { font-size: 40px; }
+    h2 { margin: 0; font-size: 16px; color: #e5e7eb; }
+    p  { margin: 0; font-size: 13px; color: #9ca3af; line-height: 1.5; }
+    button {
+      padding: 10px 24px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #4338ca; }
+    .error { color: #f87171; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="icon">🎤</div>
+  <h2>Microphone Access</h2>
+  <p>Click the button below — Chrome will ask you to allow microphone access for this extension.</p>
+  <button id="btn">Allow Microphone</button>
+  <p id="msg"></p>
+  <script src="src/mic-permission.ts" type="module"></script>
+</body>
+</html>
