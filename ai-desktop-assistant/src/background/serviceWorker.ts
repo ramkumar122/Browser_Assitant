@@ -275,13 +275,7 @@ async function handleTranscript(text: string) {
         result = `Error: ${String(e)}`;
       }
 
-      // Screenshot only after navigation (open_tab), not after every interaction
-      let screenshot: string | undefined;
-      if (tc.name === 'open_tab') {
-        screenshot = await chrome.tabs.captureVisibleTab({ format: 'jpeg', quality: 60 }).catch(() => undefined);
-      }
-
-      push({ type: 'STEP', msgId, step: { id: stepId, label: tc.name, status: result.startsWith('Error') ? 'failed' : 'done', detail: result.slice(0, 120), screenshot } });
+      push({ type: 'STEP', msgId, step: { id: stepId, label: tc.name, status: result.startsWith('Error') ? 'failed' : 'done', detail: result.slice(0, 120) } });
       toolResults.push({ id: tc.id, name: tc.name, content: result.slice(0, 4000) });
     }
 
